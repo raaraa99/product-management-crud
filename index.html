@@ -1,0 +1,187 @@
+ <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Management</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero-banner mb-4">
+        <h1 class="hero-title">Product Management</h1>
+        <p class="hero-subtitle">Add, update, and manage product records.</p>
+      </header>
+
+      <div class="grid">
+        <!-- Left Column: Form -->
+        <section class="card">
+          <h2 id="formTitle">Product Details</h2>
+
+          <form id="productForm" novalidate>
+            <input type="hidden" id="editingProductId" value="" />
+
+            <div class="field">
+              <label for="productName" class="field-label">Name</label>
+              <input
+                type="text"
+                id="productName"
+                class="form-control custom-input"
+                placeholder="e.g. Wireless Mouse"
+                required
+              />
+              <div class="invalid-feedback">Please enter a product name.</div>
+            </div>
+
+            <div class="field">
+              <label for="productPrice" class="field-label">Price ($)</label>
+              <input
+                type="number"
+                id="productPrice"
+                class="form-control custom-input"
+                placeholder="e.g. 29.99"
+                min="0"
+                step="0.01"
+                required
+              />
+              <div class="invalid-feedback">Please enter a valid price.</div>
+            </div>
+
+            <div class="field">
+              <label for="productStock" class="field-label">Stock</label>
+              <input
+                type="number"
+                id="productStock"
+                class="form-control custom-input"
+                placeholder="e.g. 20"
+                min="0"
+                step="1"
+                required
+              />
+              <div class="invalid-feedback">
+                Please enter a valid stock quantity.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="productCategory" class="field-label">Category</label>
+              <select
+                id="productCategory"
+                class="form-select custom-input"
+                required
+              >
+                <option value="">Select category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Home">Home</option>
+              </select>
+              <div class="invalid-feedback">Please select a category.</div>
+            </div>
+
+            <div id="emptyState" class="text-center py-4 px-3 d-none">
+              <p class="text-muted mb-2">No products available yet.</p>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-primary"
+                id="restoreDemoBtn"
+              >
+                Load Sample Products
+              </button>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                Add Product
+              </button>
+              <button type="button" class="btn btn-clear" id="clearBtn">
+                Clear
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right Column: Table -->
+        <section class="card card-table">
+          <div class="card-head">
+            <h2>Product List</h2>
+            <span class="pill" id="productCountBadge">0 products</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Category</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div
+      class="modal fade"
+      id="deleteModal"
+      tabindex="-1"
+      aria-labelledby="deleteModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-header border-0 pb-0">
+            <h6 class="modal-title fw-bold text-danger" id="deleteModalLabel">
+              Delete Product
+            </h6>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body py-2">
+            <p class="mb-0 small text-secondary">
+              Are you sure you want to delete
+              <strong class="text-dark" id="deleteProductName"></strong>?
+            </p>
+          </div>
+          <div class="modal-footer border-0 pt-2">
+            <button
+              type="button"
+              class="btn btn-sm btn-light border"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-danger"
+              id="confirmDeleteBtn"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
